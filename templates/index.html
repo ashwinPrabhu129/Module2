@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sentinel Vision Interface</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+        }
+        body {
+            background-color: var(--bg);
+            color: #1e293b;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .navbar {
+            width: 100%;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+        .brand { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        .system-badge { 
+            background: #dcfce7; color: #166534; 
+            padding: 4px 12px; border-radius: 99px; 
+            font-size: 0.85rem; font-weight: 600;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            width: 90%;
+            margin-top: 40px;
+        }
+
+        .action-bar {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .action-text { font-size: 1.1rem; color: var(--secondary); margin: 0; }
+        
+        .process-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 1rem;
+        }
+        .process-btn:hover { background-color: #1d4ed8; }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .image-card {
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            background: #f1f5f9;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .img-wrapper {
+            width: 100%;
+            min-height: 300px;
+            background: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .placeholder { color: #64748b; font-style: italic; }
+
+        .footer-link {
+            margin-top: 60px;
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-bottom: 1px dotted var(--secondary);
+            padding-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="brand">Sentinel Vision</div>
+        <div class="system-badge">Engine Online</div>
+    </nav>
+
+    <div class="main-container">
+        <div class="action-bar">
+            <p class="action-text">Detected Dataset: <strong>Task 1 Environment</strong></p>
+            <form method="POST">
+                <button type="submit" class="process-btn">Run Privacy Algorithm</button>
+            </form>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="image-card">
+                <div class="card-header">Input Source</div>
+                <div class="img-wrapper">
+                    {% if original %}
+                        <img src="{{ original }}" alt="Original Image">
+                    {% else %}
+                        <span class="placeholder">No Data Loaded</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="image-card">
+                <div class="card-header">Anonymized Output</div>
+                <div class="img-wrapper">
+                    {% if result %}
+                        <img src="{{ result }}" alt="Processed Result">
+                    {% else %}
+                        <span class="placeholder">Waiting for processing...</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>
